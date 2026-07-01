@@ -1,29 +1,18 @@
 # 💪 GYM-BRO-CODE
 
-A modern and responsive **Gym Workout Tracker** built to help users manage their fitness journey. The application allows users to track workouts, monitor progress, and maintain a healthy lifestyle through an easy-to-use interface.
-
-![License](https://img.shields.io/badge/License-MIT-blue.svg)
-![React](https://img.shields.io/badge/Frontend-React-61DAFB?logo=react)
-![JavaScript](https://img.shields.io/badge/JavaScript-ES6-yellow?logo=javascript)
-![CSS](https://img.shields.io/badge/CSS3-Styled-blue?logo=css3)
+A modern **React.js Gym Workout Tracker** that helps users plan workouts, track progress, and stay consistent with their fitness goals. The application provides an intuitive dashboard, workout tracking, exercise management, and progress visualization.
 
 ---
 
-## 📖 Overview
+## 🚀 Features
 
-GYM-BRO-CODE is designed for fitness enthusiasts who want to organize and monitor their workouts efficiently. It provides an intuitive interface for managing exercises, tracking workout sessions, and viewing fitness progress.
-
----
-
-## ✨ Features
-
-- 🏋️ Workout Management
-- 📅 Daily Workout Planning
-- 📊 Progress Tracking
-- 🔥 Exercise Library
-- 📱 Responsive Design
-- ⚡ Fast and User-Friendly Interface
-- 🎯 Beginner Friendly
+- 🏋️ Track daily workouts
+- 📅 Create workout schedules
+- 📊 Visualize fitness progress
+- 💪 Exercise library
+- 📱 Fully responsive UI
+- ⚡ Fast React application
+- 🎯 Beginner-friendly interface
 
 ---
 
@@ -31,14 +20,17 @@ GYM-BRO-CODE is designed for fitness enthusiasts who want to organize and monito
 
 ### Frontend
 - React.js
-- JavaScript (ES6+)
+- JavaScript (ES6)
 - HTML5
 - CSS3
+- Recharts
+- Lucide React
 
 ### Tools
 - Git
 - GitHub
 - VS Code
+- npm
 
 ---
 
@@ -50,45 +42,45 @@ GYM-BRO-CODE/
 ├── public/
 ├── src/
 │   ├── components/
-│   ├── pages/
 │   ├── assets/
 │   ├── App.js
-│   └── index.js
+│   ├── index.js
+│   └── ...
 │
 ├── package.json
-├── README.md
-└── ...
+├── package-lock.json
+└── README.md
 ```
 
 ---
 
-## 🚀 Getting Started
+## ⚙️ Installation
 
-### Clone the Repository
+### Clone the repository
 
 ```bash
 git clone https://github.com/varun29s/GYM-BRO-CODE.git
 ```
 
-### Navigate to the Project
+### Navigate into the project
 
 ```bash
 cd GYM-BRO-CODE
 ```
 
-### Install Dependencies
+### Install dependencies
 
 ```bash
 npm install
 ```
 
-### Run the Application
+### Start the development server
 
 ```bash
 npm start
 ```
 
-The application will start at:
+Open your browser and visit:
 
 ```
 http://localhost:3000
@@ -96,38 +88,56 @@ http://localhost:3000
 
 ---
 
+## 📦 Build for Production
+
+```bash
+npm run build
+```
+
+The optimized production build will be created inside the **build/** folder.
+
+---
+
+## 🧪 Run Tests
+
+```bash
+npm test
+```
+
+---
+
 ## 📸 Screenshots
 
-> Add screenshots of your application here.
+Add screenshots of your application here.
 
 Example:
 
 ```
 screenshots/
-├── home.png
+├── dashboard.png
 ├── workout.png
-└── progress.png
+├── progress.png
 ```
 
 ---
 
-## 🎯 Future Enhancements
+## 🎯 Future Improvements
 
 - User Authentication
+- Dark Mode
 - BMI Calculator
 - Nutrition Tracker
-- Dark Mode
-- Workout Analytics
+- Workout History
 - Cloud Database Integration
-- Mobile App Version
+- Mobile App Support
 
 ---
 
 ## 🤝 Contributing
 
-Contributions are welcome!
+Contributions are welcome.
 
-1. Fork the repository
+1. Fork this repository
 2. Create a new branch
 
 ```bash
@@ -137,10 +147,10 @@ git checkout -b feature-name
 3. Commit your changes
 
 ```bash
-git commit -m "Added new feature"
+git commit -m "Add new feature"
 ```
 
-4. Push to your branch
+4. Push to GitHub
 
 ```bash
 git push origin feature-name
@@ -161,7 +171,7 @@ git push origin feature-name
 
 ## ⭐ Support
 
-If you found this project useful, consider giving it a ⭐ on GitHub!
+If you like this project, please give it a ⭐ on GitHub.
 
 ---
 
@@ -171,4 +181,4 @@ This project is licensed under the MIT License.
 
 ---
 
-### Made with ❤️ by Varun BS
+Made with ❤️ by **Varun BS**
