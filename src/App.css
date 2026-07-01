@@ -1,0 +1,123 @@
+/* App.css - updated colors and subtle animations */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root{
+  --bg-dark: #0b1220; /* deeper gym cave */
+  --panel: #111827;
+  --accent: #38bdf8; /* cyan */
+  --accent-2: #8b5cf6; /* purple */
+  --muted: #9ca3af;
+  --success: #10b981;
+  --danger: #fb7185;
+}
+
+body{
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  background: radial-gradient(800px 400px at 15% 10%, rgba(56,189,248,0.06), transparent),
+              radial-gradient(600px 300px at 90% 90%, rgba(139,92,246,0.04), transparent),
+              linear-gradient(180deg, var(--bg-dark), #071025 120%);
+  color: #fff;
+  min-height: 100vh;
+}
+
+/* Subtle entrance animation for main cards */
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Light floating effect for hero/header */
+@keyframes floaty {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Soft pulse for active buttons */
+@keyframes softPulse {
+  0% { box-shadow: 0 6px 18px rgba(56,189,248,0.06); }
+  50% { box-shadow: 0 14px 38px rgba(56,189,248,0.08); }
+  100% { box-shadow: 0 6px 18px rgba(56,189,248,0.06); }
+}
+
+.app{ min-height: 100vh; padding: 1rem; }
+.container{ max-width: 1200px; margin: 0 auto; }
+
+.header{ text-align:center; margin-bottom:1.5rem; padding-top:2rem; animation: slideUpFade .5s ease both; }
+.header-content{ display:flex; align-items:center; justify-content:center; gap:.75rem; margin-bottom:.5rem; }
+.header-icon{ width:2.5rem; height:2.5rem; color: var(--accent); animation: floaty 6s ease-in-out infinite; }
+.header-title{ font-size:2.25rem; font-weight:800; background: linear-gradient(90deg,var(--accent),var(--accent-2)); -background-clip:text; color:transparent; }
+.header-subtitle{ color: var(--muted); }
+
+/* Tabs */
+.tabs{ display:flex; gap:.5rem; margin-bottom:1.25rem; border-bottom:1px solid rgba(255,255,255,0.04); }
+.tab{ display:flex; align-items:center; gap:.5rem; padding:.65rem 1.25rem; background:none; border:none; color:var(--muted); font-weight:600; cursor:pointer; border-bottom:2px solid transparent; transition: color .18s ease, transform .12s ease; }
+.tab:hover{ color: #e6eefb; transform: translateY(-2px); }
+.tab-active{ color: var(--accent) !important; border-bottom-color: var(--accent); animation: softPulse 2000ms infinite; }
+
+/* Buttons */
+.btn{ display:flex; align-items:center; justify-content:center; gap:.5rem; padding:.65rem 1rem; border:none; border-radius:.6rem; font-weight:700; cursor:pointer; transition: transform .12s ease, box-shadow .18s ease; }
+.btn-primary{ background: linear-gradient(90deg, rgba(56,189,248,0.12), rgba(139,92,246,0.08)); color:#eaf6ff; border: 1px solid rgba(56,189,248,0.14); }
+.btn-primary:hover{ transform: translateY(-3px); box-shadow: 0 12px 36px rgba(56,189,248,0.08); }
+.btn-secondary{ background: rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.04); color:#fff; }
+.btn-success{ background: linear-gradient(90deg, rgba(16,185,129,0.12), rgba(16,185,129,0.06)); border:1px solid rgba(16,185,129,0.12); color: #dff9ee; }
+.btn-success:disabled{ opacity:.6; cursor:not-allowed; }
+.btn-close, .btn-delete{ background:none; border:none; color:var(--muted); cursor:pointer; }
+.btn-close:hover, .btn-delete:hover{ color:#fff; transform: translateY(-2px); }
+
+/* Cards */
+.card{ background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.04); border-radius:.85rem; padding:1.25rem; margin-bottom:1rem; box-shadow: 0 10px 30px rgba(2,6,23,0.5); animation: slideUpFade .45s ease both; }
+.card:hover{ transform: translateY(-6px); }
+.card-header{ display:flex; justify-content:space-between; align-items:center; margin-bottom:.75rem; }
+.card-header h3{ font-size:1.125rem; font-weight:700; }
+
+/* Inputs */
+.input{ width:100%; background: rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.04); padding:.6rem 1rem; border-radius:.6rem; color:#fff; margin-bottom:1rem; transition: box-shadow .12s ease, border-color .12s ease; }
+.input:focus{ outline:none; border-color: var(--accent); box-shadow: 0 8px 30px rgba(56,189,248,0.06); }
+.input-sm{ padding:.45rem .75rem; font-size:.9rem; }
+.input-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap:.75rem; }
+.input-grid-4{ display:grid; grid-template-columns: repeat(4,1fr); gap:.5rem; }
+
+/* Exercise library */
+.relative{ position:relative; }
+.exercise-library{ position:absolute; z-index:40; width:100%; background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02)); border:1px solid rgba(255,255,255,0.04); border-radius:.6rem; max-height:24rem; overflow-y:auto; margin-top:.5rem; }
+.library-header{ position:sticky; top:0; background:transparent; padding:.6rem; border-bottom:1px solid rgba(255,255,255,0.03); }
+.categories{ display:flex; flex-wrap:wrap; gap:.25rem; }
+.category-btn{ padding:.25rem .5rem; background: rgba(255,255,255,0.02); color: #dbeafe; border:none; border-radius:.35rem; font-size:.8rem; cursor:pointer; }
+.category-btn:hover{ transform: translateY(-2px); }
+.category-btn.active{ background: linear-gradient(90deg,var(--accent),var(--accent-2)); color:#06202a; }
+.library-list{ padding:.5rem; }
+.library-item{ width:100%; text-align:left; padding:.5rem .75rem; background:none; border:none; color:#fff; cursor:pointer; border-radius:.35rem; font-size:.95rem; }
+.library-item:hover{ background: rgba(255,255,255,0.02); }
+
+/* Workout & Meal visuals */
+.workout-card, .meal-day-card, .progress-card{ background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.04); border-radius:.75rem; padding:1.25rem; }
+.workout-header h3, .progress-header h3{ color: var(--accent); }
+.meal-day-header h3{ color: var(--success); }
+.meal-totals{ background: linear-gradient(90deg, rgba(56,189,248,0.06), rgba(139,92,246,0.04)); border-radius:.6rem; padding:.6rem 1rem; color: #bfecff; }
+.daily-totals{ background: linear-gradient(90deg, rgba(16,185,129,0.06), rgba(16,185,129,0.03)); color: #bff9df; padding:.6rem 1rem; border-radius:.6rem; }
+
+/* Progress improvement badges */
+.improvement{ padding:.25rem .6rem; border-radius:999px; font-weight:700; }
+.improvement.positive{ background: rgba(16,185,129,0.08); color: var(--success); }
+.improvement.negative{ background: rgba(251,113,133,0.06); color: var(--danger); }
+
+/* Small animations for lists */
+.library-item, .exercise-item, .food-item{ transition: transform .12s ease, box-shadow .12s ease, background .12s ease; }
+.library-item:hover, .exercise-item:hover, .food-item:hover{ transform: translateY(-4px); box-shadow: 0 10px 30px rgba(2,6,23,0.5); }
+
+/* Empty state */
+.empty-state{ text-align:center; padding:3rem 0; color:var(--muted); }
+
+/* Responsive tweaks */
+@media (max-width:768px){ .input-grid{ grid-template-columns:1fr; } .input-grid-4{ grid-template-columns: repeat(2,1fr); } .tabs{ overflow-x:auto; } .tab{ white-space:nowrap; } }
+
+/* Tiny pulse for call-to-action buttons to catch the gym-bro eye */
+.cta-small{ animation: softPulse 3s ease-in-out infinite; }
+
+/* subtle rotating accent on header icon */
+.header-icon.rotate{ animation: floaty 6s ease-in-out infinite, spin 12s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* end of file */
