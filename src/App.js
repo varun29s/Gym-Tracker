@@ -1,6 +1,21 @@
 import React, { useState, useEffect } from 'react';
 import { Dumbbell, Plus, Calendar, TrendingUp, Trash2, X } from 'lucide-react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import './App.css';
+
+// Adds a lightweight Material-style ripple to a button on click
+function spawnRipple(e) {
+  const btn = e.currentTarget;
+  const rect = btn.getBoundingClientRect();
+  const size = Math.max(rect.width, rect.height);
+  const span = document.createElement('span');
+  span.className = 'ripple-span';
+  span.style.width = span.style.height = `${size}px`;
+  span.style.left = `${e.clientX - rect.left - size / 2}px`;
+  span.style.top = `${e.clientY - rect.top - size / 2}px`;
+  btn.appendChild(span);
+  setTimeout(() => span.remove(), 600);
+}
 
 export default function GymTracker() {
   const [workouts, setWorkouts] = useState([]);
@@ -293,159 +308,39 @@ export default function GymTracker() {
 
   return (
     <>
-      <style>{`
-        :root{
-          --bg-1:#0f1724;
-          --bg-2:#0b1220;
-          --accent:#60a5fa;
-          --accent-2:#7c3aed;
-          --glass: rgba(255,255,255,0.06);
-          --muted:#9ca3af;
-        }
-
-        /* Global page polish */
-        body, .min-h-screen{
-          background: radial-gradient(1200px 600px at 10% 10%, rgba(96,165,250,0.06), transparent),
-                      radial-gradient(800px 400px at 90% 90%, rgba(124,58,237,0.04), transparent),
-                      linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
-        }
-
-        /* Glass cards */
-        .glass-card{
-          background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
-          border: 1px solid rgba(255,255,255,0.06);
-          box-shadow: 0 8px 30px rgba(2,6,23,0.6);
-          backdrop-filter: blur(6px) saturate(120%);
-          -webkit-backdrop-filter: blur(6px) saturate(120%);
-          transition: transform 220ms cubic-bezier(.2,.9,.2,1), box-shadow 220ms;
-        }
-        .glass-card:hover{
-          transform: translateY(-6px);
-          box-shadow: 0 18px 40px rgba(2,6,23,0.8);
-        }
-
-        /* Gradient headings */
-        .gradient-heading{
-          background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
-          -webkit-background-clip: text;
-          background-clip: text;
-          color: transparent;
-        }
-
-        /* Neon accents */
-        .neon-outline{
-          position: relative;
-        }
-        .neon-outline::after{
-          content: '';
-          position: absolute;
-          inset: 0;
-          border-radius: 12px;
-          box-shadow: 0 0 24px rgba(96,165,250,0.12), 0 0 48px rgba(124,58,237,0.06) inset;
-          pointer-events: none;
-        }
-
-        /* Buttons */
-        .neon-btn{
-          background: linear-gradient(90deg, rgba(96,165,250,0.12), rgba(124,58,237,0.08));
-          border: 1px solid rgba(255,255,255,0.06);
-          padding: 0.6rem 1.2rem;
-          border-radius: 0.7rem;
-          font-weight: 600;
-          letter-spacing: 0.4px;
-          transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
-        }
-        .neon-btn:hover{
-          transform: translateY(-4px);
-          box-shadow: 0 10px 30px rgba(96,165,250,0.12);
-          background: linear-gradient(90deg, rgba(96,165,250,0.2), rgba(124,58,237,0.12));
-        }
-        .neon-btn:active{
-          transform: translateY(-1px) scale(0.998);
-        }
-
-        /* Accent pill */
-        .accent-pill{
-          background: linear-gradient(90deg, rgba(96,165,250,0.12), rgba(124,58,237,0.08));
-          padding: 0.25rem 0.6rem;
-          border-radius: 999px;
-          color: var(--accent);
-          font-weight: 700;
-          border: 1px solid rgba(96,165,250,0.08);
-        }
-
-        /* Workout / meal cards */
-        .card-strong{
-          background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
-          border: 1px solid rgba(255,255,255,0.04);
-          padding: 1rem;
-          border-radius: 1rem;
-        }
-
-        /* Chart container styling */
-        .chart-wrap{
-          border-radius: 0.75rem;
-          padding: 0.6rem;
-          background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
-          border: 1px solid rgba(255,255,255,0.04);
-        }
-
-        /* Small responsive tweaks */
-        @media (max-width: 768px){
-          .neon-btn{ width: 100%; }
-        }
-
-        /* Gym-bro flair */
-        .feather-line{
-          height: 3px;
-          background: linear-gradient(90deg, var(--accent), var(--accent-2));
-          border-radius: 999px;
-          display: inline-block;
-          width: 48px;
-          margin-top: 6px;
-        }
-
-        /* Input focus glow */
-        input:focus, textarea:focus{
-          outline: none;
-          box-shadow: 0 6px 24px rgba(96,165,250,0.06);
-          border-color: rgba(96,165,250,0.28);
-        }
-
-      `}</style>
       <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white p-4">
       <div className="max-w-6xl mx-auto">
-        <header className="text-center mb-8 pt-8">
+        <header className="app-header text-center mb-8 pt-8">
           <div className="flex items-center justify-center gap-3 mb-2">
-            <Dumbbell className="w-10 h-10 text-blue-400" />
-            <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">Gym Tracker</h1>
+            <Dumbbell className="header-icon-anim w-10 h-10 text-blue-400" />
+            <h1 className="gradient-heading-anim text-4xl font-bold">Gym Tracker</h1>
           </div>
           <p className="text-gray-400">Track your workouts and progress</p>
         </header>
 
         <div className="flex gap-2 mb-6 border-b border-gray-700">
-          <button onClick={() => setActiveTab('log')} className={`px-6 py-3 font-medium transition-colors ${activeTab === 'log' ? 'text-blue-400 border-b-2 border-blue-400' : 'text-gray-400 hover:text-gray-300'}`}>
+          <button onClick={() => setActiveTab('log')} className={`tab-btn px-6 py-3 font-medium transition-colors ${activeTab === 'log' ? 'tab-active text-blue-400' : 'text-gray-400 hover:text-gray-300'}`}>
             <Calendar className="w-4 h-4 inline mr-2" />Workout Log
           </button>
-          <button onClick={() => setActiveTab('nutrition')} className={`px-6 py-3 font-medium transition-colors ${activeTab === 'nutrition' ? 'text-blue-400 border-b-2 border-blue-400' : 'text-gray-400 hover:text-gray-300'}`}>
+          <button onClick={() => setActiveTab('nutrition')} className={`tab-btn px-6 py-3 font-medium transition-colors ${activeTab === 'nutrition' ? 'tab-active text-blue-400' : 'text-gray-400 hover:text-gray-300'}`}>
             <Plus className="w-4 h-4 inline mr-2" />Nutrition
           </button>
-          <button onClick={() => setActiveTab('progress')} className={`px-6 py-3 font-medium transition-colors ${activeTab === 'progress' ? 'text-blue-400 border-b-2 border-blue-400' : 'text-gray-400 hover:text-gray-300'}`}>
+          <button onClick={() => setActiveTab('progress')} className={`tab-btn px-6 py-3 font-medium transition-colors ${activeTab === 'progress' ? 'tab-active text-blue-400' : 'text-gray-400 hover:text-gray-300'}`}>
             <TrendingUp className="w-4 h-4 inline mr-2" />Progress
           </button>
         </div>
 
         {activeTab === 'log' && (
-          <div>
-            <button onClick={() => setShowAddWorkout(true)} className="w-full mb-6 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-2">
+          <div key="log" className="tab-panel">
+            <button onClick={(e) => { spawnRipple(e); setShowAddWorkout(true); }} className="btn-anim w-full mb-6 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-2">
               <Plus className="w-5 h-5" />Log New Workout
             </button>
 
             {showAddWorkout && (
-              <div className="bg-gray-800 rounded-lg p-6 mb-6 border border-gray-700">
+              <div className="modal-pop bg-gray-800 rounded-lg p-6 mb-6 border border-gray-700">
                 <div className="flex justify-between items-center mb-4">
                   <h3 className="text-xl font-semibold">New Workout</h3>
-                  <button onClick={() => setShowAddWorkout(false)} className="text-gray-400 hover:text-white"><X className="w-5 h-5" /></button>
+                  <button onClick={() => setShowAddWorkout(false)} className="text-gray-400 hover:text-white transition-transform hover:rotate-90 duration-200"><X className="w-5 h-5" /></button>
                 </div>
 
                 <input type="date" value={newWorkout.date} onChange={(e) => setNewWorkout({ ...newWorkout, date: e.target.value })} className="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 mb-4 text-white" />
@@ -456,15 +351,15 @@ export default function GymTracker() {
                     <button type="button" onClick={() => setShowExerciseLibrary(!showExerciseLibrary)} className="absolute right-2 top-2 bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm">Browse</button>
 
                     {showExerciseLibrary && (
-                      <div className="absolute z-10 w-full bg-gray-800 border border-gray-600 rounded-lg shadow-xl max-h-96 overflow-y-auto mt-1">
+                      <div className="library-dropdown absolute z-10 w-full bg-gray-800 border border-gray-600 rounded-lg shadow-xl max-h-96 overflow-y-auto mt-1">
                         <div className="sticky top-0 bg-gray-800 p-3 border-b border-gray-700">
                           <div className="flex justify-between items-center mb-2">
                             <input type="text" placeholder="Search exercises..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} onClick={(e) => e.stopPropagation()} className="flex-1 bg-gray-700 border border-gray-600 rounded px-3 py-2 text-sm text-white mr-2" />
-                            <button type="button" onClick={(e) => { e.stopPropagation(); setShowExerciseLibrary(false); setSearchTerm(''); }} className="text-gray-400 hover:text-white"><X className="w-5 h-5" /></button>
+                            <button type="button" onClick={(e) => { e.stopPropagation(); setShowExerciseLibrary(false); setSearchTerm(''); }} className="text-gray-400 hover:text-white transition-transform hover:rotate-90 duration-200"><X className="w-5 h-5" /></button>
                           </div>
                           <div className="flex flex-wrap gap-1">
                             {['all', 'chest', 'back', 'legs', 'shoulders', 'arms', 'core', 'olympic', 'functional', 'cardio', 'stretching'].map(cat => (
-                              <button key={cat} type="button" onClick={(e) => { e.stopPropagation(); setSelectedCategory(cat); }} className={`px-2 py-1 rounded text-xs ${selectedCategory === cat ? 'bg-blue-600 text-white' : 'bg-gray-700 text-gray-300 hover:bg-gray-600'}`}>
+                              <button key={cat} type="button" onClick={(e) => { e.stopPropagation(); setSelectedCategory(cat); }} className={`category-chip px-2 py-1 rounded text-xs ${selectedCategory === cat ? 'bg-blue-600 text-white' : 'bg-gray-700 text-gray-300 hover:bg-gray-600'}`}>
                                 {cat.charAt(0).toUpperCase() + cat.slice(1)}
                               </button>
                             ))}
@@ -472,7 +367,7 @@ export default function GymTracker() {
                         </div>
                         <div className="p-2">
                           {filteredExercises.map((exercise, idx) => (
-                            <button key={idx} type="button" onClick={(e) => { e.stopPropagation(); selectExercise(exercise); }} className="w-full text-left px-3 py-2 hover:bg-gray-700 rounded text-sm text-white">{exercise}</button>
+                            <button key={idx} type="button" onClick={(e) => { e.stopPropagation(); selectExercise(exercise); }} className="library-item-anim w-full text-left px-3 py-2 hover:bg-gray-700 rounded text-sm text-white">{exercise}</button>
                           ))}
                           {filteredExercises.length === 0 && (
                             <p className="text-gray-400 text-sm p-3 text-center">No exercises found</p>
@@ -489,44 +384,44 @@ export default function GymTracker() {
                   </div>
                 </div>
 
-                <button onClick={addExerciseToWorkout} type="button" className="w-full bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg mb-4 transition-colors">Add Exercise</button>
+                <button onClick={addExerciseToWorkout} type="button" className="btn-anim w-full bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg mb-4 transition-colors">Add Exercise</button>
 
                 {newWorkout.exercises.length > 0 && (
                   <div className="mb-4">
                     <h4 className="font-semibold mb-2">Exercises in this workout:</h4>
-                    {newWorkout.exercises.map((ex) => (
-                      <div key={ex.id} className="flex justify-between items-center bg-gray-700 rounded-lg px-4 py-2 mb-2">
+                    {newWorkout.exercises.map((ex, idx) => (
+                      <div key={ex.id} className="row-anim flex justify-between items-center bg-gray-700 rounded-lg px-4 py-2 mb-2" style={{ animationDelay: `${idx * 40}ms` }}>
                         <span>{ex.name}: {ex.sets} x {ex.reps} @ {ex.weight}kg</span>
-                        <button onClick={() => removeExerciseFromWorkout(ex.id)} className="text-red-400 hover:text-red-300"><Trash2 className="w-4 h-4" /></button>
+                        <button onClick={() => removeExerciseFromWorkout(ex.id)} className="text-red-400 hover:text-red-300 transition-transform hover:scale-125"><Trash2 className="w-4 h-4" /></button>
                       </div>
                     ))}
                   </div>
                 )}
 
-                <button onClick={saveWorkout} type="button" disabled={newWorkout.exercises.length === 0} className="w-full bg-green-600 hover:bg-green-700 disabled:bg-gray-600 disabled:cursor-not-allowed text-white px-6 py-3 rounded-lg font-medium transition-colors">Save Workout</button>
+                <button onClick={(e) => { spawnRipple(e); saveWorkout(); }} type="button" disabled={newWorkout.exercises.length === 0} className="btn-anim w-full bg-green-600 hover:bg-green-700 disabled:bg-gray-600 disabled:cursor-not-allowed text-white px-6 py-3 rounded-lg font-medium transition-colors">Save Workout</button>
               </div>
             )}
 
             <div className="space-y-4">
               {workouts.length === 0 ? (
                 <div className="text-center py-12 text-gray-400">
-                  <Dumbbell className="w-16 h-16 mx-auto mb-4 opacity-50" />
+                  <Dumbbell className="empty-icon-anim w-16 h-16 mx-auto mb-4" />
                   <p>No workouts logged yet. Start by adding your first workout!</p>
                 </div>
               ) : (
-                workouts.map((workout) => (
-                  <div key={workout.id} className="bg-gray-800 rounded-lg p-6 border border-gray-700">
+                workouts.map((workout, wIdx) => (
+                  <div key={workout.id} className="card-anim bg-gray-800 rounded-lg p-6 border border-gray-700" style={{ animationDelay: `${Math.min(wIdx, 6) * 60}ms` }}>
                     <div className="flex justify-between items-start mb-4">
                       <div>
                         <h3 className="text-xl font-semibold text-blue-400">{new Date(workout.date).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</h3>
                         <p className="text-gray-400 text-sm">{workout.exercises.length} exercises</p>
                       </div>
-                      <button onClick={() => deleteWorkout(workout.id)} className="text-red-400 hover:text-red-300 transition-colors"><Trash2 className="w-5 h-5" /></button>
+                      <button onClick={() => deleteWorkout(workout.id)} className="text-red-400 hover:text-red-300 transition-transform hover:scale-125"><Trash2 className="w-5 h-5" /></button>
                     </div>
 
                     <div className="space-y-2">
-                      {workout.exercises.map((ex) => (
-                        <div key={ex.id} className="bg-gray-700 rounded-lg px-4 py-3">
+                      {workout.exercises.map((ex, exIdx) => (
+                        <div key={ex.id} className="row-anim bg-gray-700 rounded-lg px-4 py-3" style={{ animationDelay: `${exIdx * 40}ms` }}>
                           <div className="flex justify-between items-center">
                             <span className="font-medium">{ex.name}</span>
                             <span className="text-gray-400">{ex.sets} × {ex.reps} @ {ex.weight}kg</span>
@@ -542,14 +437,14 @@ export default function GymTracker() {
         )}
 
         {activeTab === 'nutrition' && (
-          <div>
-            <button onClick={() => setShowAddMeal(true)} className="w-full mb-6 bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-2"><Plus className="w-5 h-5" />Log Meal</button>
+          <div key="nutrition" className="tab-panel">
+            <button onClick={(e) => { spawnRipple(e); setShowAddMeal(true); }} className="btn-anim w-full mb-6 bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-medium transition-colors flex items-center justify-center gap-2"><Plus className="w-5 h-5" />Log Meal</button>
 
             {showAddMeal && (
-              <div className="bg-gray-800 rounded-lg p-6 mb-6 border border-gray-700">
+              <div className="modal-pop bg-gray-800 rounded-lg p-6 mb-6 border border-gray-700">
                 <div className="flex justify-between items-center mb-4">
                   <h3 className="text-xl font-semibold">New Meal</h3>
-                  <button onClick={() => setShowAddMeal(false)} className="text-gray-400 hover:text-white"><X className="w-5 h-5" /></button>
+                  <button onClick={() => setShowAddMeal(false)} className="text-gray-400 hover:text-white transition-transform hover:rotate-90 duration-200"><X className="w-5 h-5" /></button>
                 </div>
 
                 <input type="date" value={newMeal.date} onChange={(e) => setNewMeal({ ...newMeal, date: e.target.value })} className="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 mb-3 text-white" />
@@ -566,34 +461,34 @@ export default function GymTracker() {
                   </div>
                 </div>
 
-                <button onClick={addFoodToMeal} className="w-full bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg mb-4 transition-colors">Add Food</button>
+                <button onClick={addFoodToMeal} className="btn-anim w-full bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg mb-4 transition-colors">Add Food</button>
 
                 {newMeal.foods.length > 0 && (
                   <div className="mb-4">
                     <h4 className="font-semibold mb-2">Foods in this meal:</h4>
-                    {newMeal.foods.map((food) => (
-                      <div key={food.id} className="flex justify-between items-start bg-gray-700 rounded-lg px-4 py-2 mb-2">
+                    {newMeal.foods.map((food, idx) => (
+                      <div key={food.id} className="row-anim flex justify-between items-start bg-gray-700 rounded-lg px-4 py-2 mb-2" style={{ animationDelay: `${idx * 40}ms` }}>
                         <div className="flex-1">
                           <div className="font-medium">{food.name}</div>
                           <div className="text-sm text-gray-400">{food.calories} cal | P: {food.protein}g | C: {food.carbs}g | F: {food.fats}g</div>
                         </div>
-                        <button onClick={() => removeFoodFromMeal(food.id)} className="text-red-400 hover:text-red-300"><Trash2 className="w-4 h-4" /></button>
+                        <button onClick={() => removeFoodFromMeal(food.id)} className="text-red-400 hover:text-red-300 transition-transform hover:scale-125"><Trash2 className="w-4 h-4" /></button>
                       </div>
                     ))}
-                    <div className="bg-blue-900 rounded-lg px-4 py-2 mt-2">
+                    <div className="totals-banner bg-blue-900 rounded-lg px-4 py-2 mt-2">
                       <div className="font-semibold text-blue-300">Meal Totals:</div>
                       <div className="text-sm text-blue-200">{getMealTotals(newMeal).calories} cal | P: {getMealTotals(newMeal).protein.toFixed(1)}g | C: {getMealTotals(newMeal).carbs.toFixed(1)}g | F: {getMealTotals(newMeal).fats.toFixed(1)}g</div>
                     </div>
                   </div>
                 )}
 
-                <button onClick={saveMeal} disabled={!newMeal.name || newMeal.foods.length === 0} className="w-full bg-green-600 hover:bg-green-700 disabled:bg-gray-600 disabled:cursor-not-allowed text-white px-6 py-3 rounded-lg font-medium transition-colors">Save Meal</button>
+                <button onClick={(e) => { spawnRipple(e); saveMeal(); }} disabled={!newMeal.name || newMeal.foods.length === 0} className="btn-anim w-full bg-green-600 hover:bg-green-700 disabled:bg-gray-600 disabled:cursor-not-allowed text-white px-6 py-3 rounded-lg font-medium transition-colors">Save Meal</button>
               </div>
             )}
 
             <div className="space-y-4">
               {meals.length === 0 ? (
-                <div className="text-center py-12 text-gray-400"><Plus className="w-16 h-16 mx-auto mb-4 opacity-50" /><p>No meals logged yet. Start tracking your nutrition!</p></div>
+                <div className="text-center py-12 text-gray-400"><Plus className="empty-icon-anim w-16 h-16 mx-auto mb-4" /><p>No meals logged yet. Start tracking your nutrition!</p></div>
               ) : (
                 (() => {
                   const mealsByDate = meals.reduce((acc, meal) => {
@@ -604,26 +499,26 @@ export default function GymTracker() {
 
                   return Object.entries(mealsByDate)
                     .sort(([dateA], [dateB]) => new Date(dateB) - new Date(dateA))
-                    .map(([date, dayMeals]) => {
+                    .map(([date, dayMeals], dayIdx) => {
                       const dailyTotals = getDailyTotals(date);
                       return (
-                        <div key={date} className="bg-gray-800 rounded-lg p-6 border border-gray-700">
+                        <div key={date} className="card-anim bg-gray-800 rounded-lg p-6 border border-gray-700" style={{ animationDelay: `${Math.min(dayIdx, 6) * 60}ms` }}>
                           <div className="mb-4">
                             <h3 className="text-xl font-semibold text-green-400">{new Date(date).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</h3>
-                            <div className="bg-green-900 rounded-lg px-4 py-2 mt-2">
+                            <div className="totals-banner bg-green-900 rounded-lg px-4 py-2 mt-2">
                               <div className="font-semibold text-green-300">Daily Totals:</div>
                               <div className="text-sm text-green-200">{dailyTotals.calories} cal | P: {dailyTotals.protein.toFixed(1)}g | C: {dailyTotals.carbs.toFixed(1)}g | F: {dailyTotals.fats.toFixed(1)}g</div>
                             </div>
                           </div>
 
                           <div className="space-y-3">
-                            {dayMeals.map((meal) => {
+                            {dayMeals.map((meal, mealIdx) => {
                               const mealTotals = getMealTotals(meal);
                               return (
-                                <div key={meal.id} className="bg-gray-700 rounded-lg p-4">
+                                <div key={meal.id} className="row-anim bg-gray-700 rounded-lg p-4" style={{ animationDelay: `${mealIdx * 50}ms` }}>
                                   <div className="flex justify-between items-start mb-2">
                                     <h4 className="font-semibold text-lg">{meal.name}</h4>
-                                    <button onClick={() => deleteMeal(meal.id)} className="text-red-400 hover:text-red-300 transition-colors"><Trash2 className="w-4 h-4" /></button>
+                                    <button onClick={() => deleteMeal(meal.id)} className="text-red-400 hover:text-red-300 transition-transform hover:scale-125"><Trash2 className="w-4 h-4" /></button>
                                   </div>
 
                                   <div className="space-y-1 mb-2">
@@ -647,40 +542,42 @@ export default function GymTracker() {
         )}
 
         {activeTab === 'progress' && (
-          <div>
+          <div key="progress" className="tab-panel">
             {exercises.length === 0 ? (
-              <div className="text-center py-12 text-gray-400"><TrendingUp className="w-16 h-16 mx-auto mb-4 opacity-50" /><p>No exercise history yet. Log some workouts to see your progress!</p></div>
+              <div className="text-center py-12 text-gray-400"><TrendingUp className="empty-icon-anim w-16 h-16 mx-auto mb-4" /><p>No exercise history yet. Log some workouts to see your progress!</p></div>
             ) : (
               <div className="space-y-8">
-                {exercises.map((exercise) => {
+                {exercises.map((exercise, exIdx) => {
                   const data = getProgressData(exercise.name);
                   const latestWeight = data[data.length - 1]?.weight || 0;
                   const startWeight = data[0]?.weight || 0;
                   const improvement = latestWeight - startWeight;
 
                   return (
-                    <div key={exercise.name} className="bg-gray-800 rounded-lg p-6 border border-gray-700">
+                    <div key={exercise.name} className="card-anim bg-gray-800 rounded-lg p-6 border border-gray-700" style={{ animationDelay: `${Math.min(exIdx, 6) * 70}ms` }}>
                       <div className="flex justify-between items-start mb-4">
                         <div>
                           <h3 className="text-xl font-semibold text-blue-400">{exercise.name}</h3>
                           <p className="text-gray-400 text-sm">{exercise.history.length} sessions logged</p>
                         </div>
                         {improvement !== 0 && (
-                          <div className={`px-3 py-1 rounded-full text-sm font-medium ${improvement > 0 ? 'bg-green-900 text-green-300' : 'bg-red-900 text-red-300'}`}>{improvement > 0 ? '+' : ''}{improvement.toFixed(1)}kg</div>
+                          <div className={`px-3 py-1 rounded-full text-sm font-medium ${improvement > 0 ? 'bg-green-900 text-green-300 badge-positive' : 'bg-red-900 text-red-300 badge-negative'}`}>{improvement > 0 ? '+' : ''}{improvement.toFixed(1)}kg</div>
                         )}
                       </div>
 
                       {data.length > 1 && (
-                        <ResponsiveContainer width="100%" height={250}>
-                          <LineChart data={data}>
-                            <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
-                            <XAxis dataKey="date" stroke="#9CA3AF" />
-                            <YAxis stroke="#9CA3AF" />
-                            <Tooltip contentStyle={{ backgroundColor: '#1F2937', border: '1px solid #374151' }} labelStyle={{ color: '#E5E7EB' }} />
-                            <Legend />
-                            <Line type="monotone" dataKey="weight" stroke="#60A5FA" name="Weight (kg)" strokeWidth={2} />
-                          </LineChart>
-                        </ResponsiveContainer>
+                        <div className="chart-wrap">
+                          <ResponsiveContainer width="100%" height={250}>
+                            <LineChart data={data}>
+                              <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
+                              <XAxis dataKey="date" stroke="#9CA3AF" />
+                              <YAxis stroke="#9CA3AF" />
+                              <Tooltip contentStyle={{ backgroundColor: '#1F2937', border: '1px solid #374151' }} labelStyle={{ color: '#E5E7EB' }} />
+                              <Legend />
+                              <Line type="monotone" dataKey="weight" stroke="#60A5FA" name="Weight (kg)" strokeWidth={2} isAnimationActive={true} animationDuration={900} animationEasing="ease-out" dot={{ r: 3 }} activeDot={{ r: 6 }} />
+                            </LineChart>
+                          </ResponsiveContainer>
+                        </div>
                       )}
                     </div>
                   );
